@@ -28,9 +28,7 @@
         background-position: center;
         background-size: cover;
         background-repeat: no-repeat;
-        /* ICI : J'ai mis 0.85 pour que la photo soit presque à 100% visible */
         opacity: 0.85; 
-        /* ICI : Flou réduit au minimum (1px) */
         filter: blur(1px) grayscale(10%); 
         z-index: -2;
         transition: background-image 1.5s ease-in-out;
@@ -41,9 +39,7 @@
         max-width: 600px;
         width: 90%;
         padding: 40px;
-        /* ICI : 0.25 au lieu de 0.5. Le bloc est beaucoup plus transparent ! */
         background: rgba(15, 15, 15, 0.25); 
-        /* ICI : Flou 'verre fumé' réduit à 4px pour qu'on devine bien la photo au travers */
         backdrop-filter: blur(4px); 
         border-radius: 20px;
         box-shadow: 0 15px 40px rgba(212, 175, 55, 0.2); 
@@ -70,7 +66,7 @@
         color: #e0cca0; 
         margin-bottom: 20px;
         line-height: 1.6;
-        text-shadow: 1px 1px 3px rgba(0,0,0,0.8); /* Ajout d'une ombre au texte pour qu'il reste lisible sur la photo claire */
+        text-shadow: 1px 1px 3px rgba(0,0,0,0.8);
     }
 
     @keyframes fadeIn { to { opacity: 1; transform: translateY(0); } }
@@ -101,7 +97,6 @@
     .card {
         margin: 15px auto;
         padding: 20px;
-        /* Cartes plus transparentes (0.2) */
         background: rgba(0, 0, 0, 0.2);
         border-radius: 15px;
         border: 1px dashed #d4af37;
@@ -165,7 +160,7 @@
     }
 
     h1, h2 {
-        text-shadow: 2px 2px 4px rgba(0,0,0,0.8); /* Assure la lisibilité des titres */
+        text-shadow: 2px 2px 4px rgba(0,0,0,0.8);
     }
 
     .hidden { display: none; }
@@ -241,10 +236,8 @@
     let cardsOpened = 0;
     const music = document.getElementById("bgMusic");
     
-    // ==========================================
-    // LIEN FORMSPREE :
-    const formEndpoint = "https://formspree.io/f/TON_LIEN_ICI"; 
-    // ==========================================
+    // LIEN FORMSPREE MIS À JOUR :
+    const formEndpoint = "https://formspree.io/f/maqzqvjy"; 
 
     const images = ['1.jpg', '2.jpg', '3.jpg', '4.jpg'];
     let currentImageIndex = 0;
