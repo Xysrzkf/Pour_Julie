@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Joyeux Anniversaire Julie ✨</title>
+
+<style>
+    body {
+        margin: 0;
+        font-family: 'Georgia', serif;
+        background: #000;
+        background-attachment: fixed;
+        color: #fdfbf5;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        text-align: center;
+        overflow: hidden;
+    }
+
+    /* --- GESTION DE LA PHOTO DE FOND --- */
+    .bg-image {
+        position: fixed;
+        top: 0; left: 0; width: 100%; height: 100%;
+        background-image: url('1.jpg'); 
+        background-position: center;
+        background-size: cover;
+        background-repeat: no-repeat;
+        /* ICI : J'ai mis 0.85 pour que la photo soit presque à 100% visible */
+        opacity: 0.85; 
+        /* ICI : Flou réduit au minimum (1px) */
+        filter: blur(1px) grayscale(10%); 
+        z-index: -2;
+        transition: background-image 1.5s ease-in-out;
+    }
+
+    /* --- GESTION DU BLOC CENTRAL --- */
+    .container {
+        max-width: 600px;
+        width: 90%;
+        padding: 40px;
+        /* ICI : 0.25 au lieu de 0.5. Le bloc est beaucoup plus transparent ! */
+        background: rgba(15, 15, 15, 0.25); 
+        /* ICI : Flou 'verre fumé' réduit à 4px pour qu'on devine bien la photo au travers */
+        backdrop-filter: blur(4px); 
+        border-radius: 20px;
+        box-shadow: 0 15px 40px rgba(212, 175, 55, 0.2); 
+        border: 1px solid rgba(212, 175, 55, 0.4); 
+        position: relative;
+        z-index: 10;
+        animation: popIn 1s ease-out;
+        max-height: 90vh;
+        overflow-y: auto;
+    }
+
+    .container::-webkit-scrollbar { display: none; }
+    .container { -ms-overflow-style: none; scrollbar-width: none; }
+
+    @keyframes popIn {
+        0% { transform: scale(0.8); opacity: 0; }
+        100% { transform: scale(1); opacity: 1; }
+    }
+
+    .fade-text {
+        opacity: 0;
+        animation: fadeIn 1.5s forwards;
+        font-size: 1.1rem;
+        color: #e0cca0; 
+        margin-bottom: 20px;
+        line-height: 1.6;
+        text-shadow: 1px 1px 3px rgba(0,0,0,0.8); /* Ajout d'une ombre au texte pour qu'il reste lisible sur la photo claire */
+    }
+
+    @keyframes fadeIn { to { opacity: 1; transform: translateY(0); } }
+
+    button {
+        margin-top: 15px;
+        margin-bottom: 5px;
+        padding: 15px 35px;
+        font-size: 16px;
+        background: #d4af37; 
+        border: none;
+        border-radius: 50px;
+        color: #0a0a0a;
+        font-weight: bold;
+        cursor: pointer;
+        transition: all 0.3s;
+        box-shadow: 0 5px 15px rgba(212, 175, 55, 0.3);
+        text-transform: uppercase;
+        letter-spacing: 1.5px;
+    }
+
+    button:hover {
+        background: #f1c40f;
+        transform: scale(1.05);
+        box-shadow: 0 5px 20px rgba(212, 175, 55, 0.5);
+    }
+
+    .card {
+        margin: 15px auto;
+        padding: 20px;
+        /* Cartes plus transparentes (0.2) */
+        background: rgba(0, 0, 0, 0.2);
+        border-radius: 15px;
+        border: 1px dashed #d4af37;
+        cursor: pointer;
+        transition: 0.4s;
+        color: #d4af37;
+        font-weight: bold;
+        letter-spacing: 1px;
+        backdrop-filter: blur(2px);
+    }
+
+    .card:hover { background: rgba(0, 0, 0, 0.5); border-style: solid; }
+
+    textarea {
+        width: 100%;
+        height: 90px;
+        border-radius: 10px;
+        border: 1px solid #d4af37;
+        padding: 15px;
+        font-family: inherit;
+        margin-top: 15px;
+        box-sizing: border-box;
+        color: #fdfbf5;
+        background: rgba(0, 0, 0, 0.5);
+    }
+
+    #typewriter {
+        font-size: 1.05rem;
+        color: #fdfbf5;
+        font-style: italic;
+        line-height: 1.6;
+        margin-top: 20px;
+        padding: 15px;
+        border-radius: 10px;
+        min-height: 60px;
+        background: rgba(0, 0, 0, 0.3);
+        text-shadow: 1px 1px 3px rgba(0,0,0,0.8);
+    }
+
+    .mystery-box {
+        font-size: 5rem;
+        cursor: pointer;
+        transition: transform 0.3s;
+        margin: 20px 0;
+        display: inline-block;
+        filter: drop-shadow(0 0 10px rgba(212, 175, 55, 0.5));
+    }
+    .mystery-box:hover { transform: scale(1.1) rotate(5deg); }
+
+    .reveal-details {
+        font-size: 1.4rem;
+        color: #d4af37;
+        font-weight: bold;
+        margin: 20px 0;
+        line-height: 1.8;
+        background: rgba(0,0,0,0.4);
+        padding: 15px;
+        border-radius: 15px;
+        display: inline-block;
+        backdrop-filter: blur(3px);
+    }
+
+    h1, h2 {
+        text-shadow: 2px 2px 4px rgba(0,0,0,0.8); /* Assure la lisibilité des titres */
+    }
+
+    .hidden { display: none; }
+</style>
+</head>
+<body>
+
+<div class="bg-image"></div>
+
+<audio id="bgMusic" autoplay loop>
+    <source src="Marhoo.mp3" type="audio/mpeg">
+</audio>
+
+<div class="container">
+    <div id="intro">
+        <h1 style="color: #d4af37; font-size: 2.2rem;">Joyeux Anniversaire Julie ✨</h1>
+        <p class="fade-text" style="animation-delay:0.5s;">Aujourd'hui n'est pas une journée comme les autres.</p>
+        <p class="fade-text" style="animation-delay:1.5s;">Alors j'ai voulu faire les choses différemment pour marquer le coup.</p>
+        <button onclick="start()" style="animation: fadeIn 3s forwards; opacity: 0;">Entrer dans la surprise</button>
+    </div>
+
+    <div id="cards" class="hidden">
+        <h2 style="color: #d4af37;">Choisis une carte...</h2>
+        <div id="card1" class="card" onclick="chooseCard(1, this)">🌟 Ce qui me fascine chez toi</div>
+        <div id="card2" class="card" onclick="chooseCard(2, this)">💭 Ce petit truc en plus</div>
+        <div id="card3" class="card" onclick="chooseCard(3, this)">🎁 Un indice sur ce qui t'attend</div>
+        <div id="typewriter"></div>
+    </div>
+
+    <div id="gageSection" class="hidden">
+        <h2 style="color: #d4af37;">Hop hop hop ! ✋</h2>
+        <p style="color: #e0cca0;">Un cadeau d'anniversaire, ça se mérite... Pour voir la suite, promets-moi quelque chose (une danse, une sortie, une musique, un baiser...).</p>
+        <textarea id="gageText" placeholder="J'attends ta promesse... 😏"></textarea>
+        <br>
+        <button onclick="unlock()">Je le promets</button>
+    </div>
+
+    <div id="boxSection" class="hidden">
+        <h2 style="color: #d4af37;">Découvre ton cadeau...</h2>
+        <p style="color: #e0cca0;">Une surprise t'attend à l'intérieur. Clique pour l'ouvrir.</p>
+        <div class="mystery-box" onclick="openBox()">🎁</div>
+    </div>
+
+    <div id="revealSection" class="hidden">
+        <div class="reveal-details">
+            📍 13 Rue Bourgneuf<br>
+            🕗 20h30
+        </div>
+        <p style="color: #e0cca0; font-style: italic; font-weight: bold; text-shadow: 1px 1px 2px #000;">Tu es trop impatiente... Le reste arrive en main propre tout à l'heure...</p>
+        <button onclick="goToGalaQuestion()">Une dernière chose...</button>
+    </div>
+
+    <div id="galaQuestion" class="hidden">
+        <h2 style="color: #d4af37;">D'ailleurs...</h2>
+        <p style="color: #e0cca0; margin-bottom: 20px; font-weight: bold; text-shadow: 1px 1px 2px #000;">On a ce gala vendredi... et pour être honnête, je ne m'imagine pas y aller avec quelqu'un d'autre que toi.</p>
+        <p style="font-size: 1.3rem; margin: 25px 0; color: #fdfbf5; font-weight: bold; text-shadow: 2px 2px 4px #000;">Julie, me ferais-tu l'honneur d'être ma cavalière ?</p>
+        
+        <div style="display: flex; flex-direction: column; gap: 15px; align-items: center;">
+            <button onclick="ending('Oui avec grand plaisir !')" style="width: 85%;">Oui, avec grand plaisir !</button>
+            <button onclick="ending('Je prends le risque')" style="width: 85%; background: rgba(0,0,0,0.6); border: 2px solid #d4af37; color: #d4af37;">Je prends le risque</button>
+        </div>
+    </div>
+
+    <div id="ending" class="hidden">
+        <h1 style="color: #d4af37;">Parfait. ❤️</h1>
+        <p style="color: #e0cca0; font-size: 1.1rem; font-weight: bold; text-shadow: 1px 1px 2px #000;">Promesse notée. Prépare-toi bien pour ce soir, on va fêter ça comme il se doit.</p>
+        <br>
+        <p style="font-size: 1.4rem; font-style: italic; color: #fdfbf5; text-shadow: 1px 1px 3px #000;">À tout à l'heure...</p>
+    </div>
+</div>
+
+<script>
+    let cardsOpened = 0;
+    const music = document.getElementById("bgMusic");
+    
+    // ==========================================
+    // LIEN FORMSPREE :
+    const formEndpoint = "https://formspree.io/f/TON_LIEN_ICI"; 
+    // ==========================================
+
+    const images = ['1.jpg', '2.jpg', '3.jpg', '4.jpg'];
+    let currentImageIndex = 0;
+    let slideshowInterval;
+
+    function nextImage() {
+        currentImageIndex = (currentImageIndex + 1) % images.length;
+        document.querySelector('.bg-image').style.backgroundImage = `url('${images[currentImageIndex]}')`;
+    }
+
+    function start() {
+        music.play().catch(e => console.log("L'audio attend un clic"));
+        nextImage();
+        document.getElementById("intro").style.display = "none";
+        document.getElementById("cards").classList.remove("hidden");
+    }
+
+    function typeWriter(text, i, fnCallback) {
+        if (i < text.length) {
+            document.getElementById("typewriter").innerHTML = text.substring(0, i+1) + '<span style="color:#d4af37">_</span>';
+            setTimeout(() => typeWriter(text, i + 1, fnCallback), 35);
+        } else if (typeof fnCallback == 'function') {
+            setTimeout(fnCallback, 1500); 
+        }
+    }
+
+    function chooseCard(num, el) {
+        if (el.classList.contains("opened")) return;
+        
+        if (cardsOpened >= 1 && !el.dataset.unlocked) {
+            document.getElementById("cards").classList.add("hidden");
+            document.getElementById("gageSection").classList.remove("hidden");
+            nextImage();
+            window.pendingCard = {num, el}; 
+            return;
+        }
+
+        el.classList.add("opened");
+        el.style.background = "rgba(212, 175, 55, 0.2)";
+        el.style.borderStyle = "solid";
+        cardsOpened++;
+        nextImage();
+
+        let msg = "";
+        if (num === 1) msg = "Ta manière de captiver l'attention sans même essayer, et ce mélange d'assurance et de douceur que j'apprends à découvrir...";
+        if (num === 2) msg = "Ce moment où j'ai compris que tu n'étais pas juste une rencontre de plus, mais quelqu'un qui allait bousculer un peu mon quotidien.";
+        if (num === 3) msg = "La journée est loin d'être finie. Quelque chose de précieux attend d'être porté par quelqu'un d'exceptionnel...";
+
+        document.getElementById("typewriter").innerHTML = "";
+        typeWriter(msg, 0, function() {
+            if (cardsOpened === 3) {
+                setTimeout(() => {
+                    document.getElementById("cards").classList.add("hidden");
+                    document.getElementById("boxSection").classList.remove("hidden");
+                    nextImage();
+                }, 4000); 
+            }
+        });
+    }
+
+    function unlock() {
+        const val = document.getElementById("gageText").value;
+        if (val.length < 5) {
+            alert("Il me faut une vraie promesse... 😏");
+            return;
+        }
+
+        fetch(formEndpoint, {
+            method: 'POST',
+            body: JSON.stringify({ message: "Promesse Anniversaire Julie", promesse: val }),
+            headers: { 'Accept': 'application/json', 'Content-Type': 'application/json' }
+        });
+        
+        if(window.pendingCard) {
+            window.pendingCard.el.dataset.unlocked = "true";
+            document.getElementById("gageSection").classList.add("hidden");
+            document.getElementById("cards").classList.remove("hidden");
+            document.getElementById("gageText").value = ""; 
+            chooseCard(window.pendingCard.num, window.pendingCard.el);
+        }
+    }
+
+    function openBox() {
+        document.getElementById("boxSection").classList.add("hidden");
+        document.getElementById("revealSection").classList.remove("hidden");
+        nextImage();
+    }
+
+    function goToGalaQuestion() {
+        document.getElementById("revealSection").classList.add("hidden");
+        document.getElementById("galaQuestion").classList.remove("hidden");
+        nextImage();
+    }
+
+    function ending(choix) {
+        fetch(formEndpoint, {
+            method: 'POST',
+            body: JSON.stringify({ message: "Réponse Gala Julie", reponse: choix }),
+            headers: { 'Accept': 'application/json', 'Content-Type': 'application/json' }
+        });
+
+        document.getElementById("galaQuestion").classList.add("hidden");
+        document.getElementById("ending").classList.remove("hidden");
+
+        slideshowInterval = setInterval(nextImage, 4000);
+    }
+</script>
+</body>
+</html>
